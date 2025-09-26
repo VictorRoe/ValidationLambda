@@ -1,0 +1,38 @@
+plugins {
+    id 'java'
+    id 'com.github.johnrengelman.shadow' version '8.1.1'
+}
+
+group = 'com.pragma.validation'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+
+    implementation 'com.amazonaws:aws-lambda-java-core:1.2.3'
+    implementation 'com.amazonaws:aws-lambda-java-events:3.11.0'
+
+    // Dependencia para hacer llamadas HTTP reactivas (WebClient)
+    implementation 'org.springframework:spring-webflux:6.1.10'
+    implementation 'io.projectreactor.netty:reactor-netty-http:1.1.18'
+    implementation 'org.springframework:spring-context:6.1.10'
+
+
+    // Implementación de Logging para quitar el warning de SLF4J
+    implementation 'org.apache.logging.log4j:log4j-slf4j2-impl:2.20.0'
+
+    implementation 'com.fasterxml.jackson.core:jackson-core:2.15.2'
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.15.2'
+    implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.15.2'
+}
+
+tasks.named('build') {
+    dependsOn shadowJar
+}
+
+test {
+    useJUnitPlatform()
+}
